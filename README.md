@@ -1,5 +1,7 @@
 # Erasure Recall
 
+[![CI](https://github.com/nullviper1/erasure-recall/actions/workflows/ci.yml/badge.svg)](https://github.com/nullviper1/erasure-recall/actions/workflows/ci.yml)
+
 **Can a restored order system go back online without bringing erased customer data with it?**
 
 An old backup puts two search records back. Only one still has a customer ID. A match on that column alone misses the other one. Matching on the invoice fixes that gap, until the order and the index disagree about who owns it.
@@ -7,6 +9,10 @@ An old backup puts two search records back. Only one still has a customer ID. A 
 Erasure Recall gives the restore operator and privacy reviewer a way to test that handoff. It reconciles order CSV and search NDJSON against the current suppression ledger, preserves holds and verifies the exact surviving rows. A separate observer must present both after-exports before the service signs a short-lived receipt.
 
 The service changes **local rehearsal copies only**. It cannot delete production data, decide legal entitlement, prove an export is complete or reopen traffic. Keep the restored environment isolated until your own recovery controller accepts the evidence.
+
+![Erasure Recall demo showing two pending restores and one blocked](docs/demo.png)
+
+*Drawn from the real output of `erasure-recall demo`.*
 
 ## Run a three-row rehearsal
 
@@ -99,6 +105,12 @@ curl -fsS http://127.0.0.1:8795/healthz
 ```
 
 Initialize once on a fresh volume. Default binding is loopback. The [operator guide](docs/operations.md) covers enrollment, a disposable live drill, offline review, rollback and removal. The [exchange contract](docs/contract.md) covers the API, role boundaries, reference computation and follow-up actions. Read [security assumptions](SECURITY.md) before using client exports.
+
+## Limits
+
+- The measurements use historical transactions with modeled decisions. There are no verified customer erasure requests or natural hold labels. See [ground truth and limits](docs/measurement.md#ground-truth-and-limits).
+- It reads order CSV and search NDJSON exports. Stores it is not given are not checked.
+- A packet holds at most 25,000 orders and 25,000 index rows. Larger sets are split on whole invoices.
 
 ## Why a separate restore check?
 
