@@ -1,0 +1,96 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "tenant": {
+          "$ref": "#/$defs/Code"
+        },
+        "audience": {
+          "$ref": "#/$defs/Code"
+        },
+        "generation": {
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "title": "Generation",
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/Hash"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "kind": {
+          "const": "erasure-recall/completion/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "after": {
+          "$ref": "#/$defs/Hash"
+        },
+        "issued": {
+          "title": "Issued",
+          "type": "integer"
+        },
+        "until": {
+          "title": "Until",
+          "type": "integer"
+        },
+        "creator": {
+          "$ref": "#/$defs/Code"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/Code"
+        },
+        "operator": {
+          "$ref": "#/$defs/Code"
+        },
+        "observer": {
+          "$ref": "#/$defs/Code"
+        }
+      },
+      "required": [
+        "tenant",
+        "audience",
+        "generation",
+        "reference",
+        "checkpoint",
+        "kind",
+        "after",
+        "issued",
+        "until",
+        "creator",
+        "reviewer",
+        "operator",
+        "observer"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "statement": {
+      "$ref": "#/$defs/Statement"
+    },
+    "signature": {
+      "pattern": "^[0-9a-f]{128}$",
+      "title": "Signature",
+      "type": "string"
+    }
+  },
+  "required": [
+    "statement",
+    "signature"
+  ],
+  "title": "Receipt",
+  "type": "object"
+}

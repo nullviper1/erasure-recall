@@ -1,0 +1,1079 @@
+[
+  {
+    "case": "direct-and-inherited",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1"
+    ]
+  },
+  {
+    "case": "unrelated",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p30"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": []
+  },
+  {
+    "case": "held-invoice",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [
+          "a10"
+        ],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R2"
+    ]
+  },
+  {
+    "case": "mixed-hold",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17",
+          "p18"
+        ],
+        "holds": [
+          "a10"
+        ],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R2"
+    ]
+  },
+  {
+    "case": "conflicting-owner",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p18",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R3"
+    ]
+  },
+  {
+    "case": "orphan",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a99",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R3"
+    ]
+  },
+  {
+    "case": "missing-owner",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R5"
+    ]
+  },
+  {
+    "case": "index-lag",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R3"
+    ]
+  },
+  {
+    "case": "duplicate-id",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R3"
+    ]
+  },
+  {
+    "case": "duplicate-invoice",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          },
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R3"
+    ]
+  },
+  {
+    "case": "empty-index",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": []
+      }
+    },
+    "expected": [
+      "R1",
+      "R3",
+      "R5"
+    ]
+  },
+  {
+    "case": "incomplete",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": false,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1",
+      "R5"
+    ]
+  },
+  {
+    "case": "second-owner",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p18"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "R1"
+    ]
+  },
+  {
+    "case": "unknown-field",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      },
+      "disable_checks": true
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "missing-key",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "bad-fingerprint",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": ""
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "contradictory-hold",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [
+          "a10"
+        ],
+        "released": [
+          "a10"
+        ]
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "duplicate-subject",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17",
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "invalid-revision",
+    "record": {
+      "schema_id": "erasure-recall/v1",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": true,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "case": "future-format",
+    "record": {
+      "schema_id": "erasure-recall/v2",
+      "restore": "drill-01",
+      "previous": null,
+      "complete": true,
+      "policy": {
+        "revision": 1,
+        "subjects": [
+          "p17"
+        ],
+        "holds": [],
+        "released": []
+      },
+      "snapshot": {
+        "orders": [
+          {
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "1051797e7b44a0c6481a4739bab4b401279d9d359f8daf6b2c8430d262ce0d66"
+          },
+          {
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "924715e224190d785a8f53c14bd20c5f2f5c4ff8791a6f8338a1acf04fea8541"
+          }
+        ],
+        "search": [
+          {
+            "row": "x1",
+            "invoice": "a10",
+            "owner": null,
+            "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"
+          },
+          {
+            "row": "x2",
+            "invoice": "a10",
+            "owner": "p17",
+            "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"
+          },
+          {
+            "row": "y1",
+            "invoice": "b20",
+            "owner": "p18",
+            "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"
+          }
+        ]
+      }
+    },
+    "expected": [
+      "invalid"
+    ]
+  }
+]

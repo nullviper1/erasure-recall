@@ -1,0 +1,3 @@
+{"row": "x1", "invoice": "a10", "owner": null, "fingerprint": "50a95ec20b9767e468d04917838669178b096e24acad39dc41890cc42ca8eaad"}
+{"row": "x2", "invoice": "a10", "owner": "p17", "fingerprint": "c85eae03730a4f4cf1d66a0ca2a969d9687755ab16688fcb37415577ddecb0c3"}
+{"row": "y1", "invoice": "b20", "owner": "p18", "fingerprint": "f0a25c0401304c51b5ee9c5e515dd8b136ec5c0c07d3ce7651b1ae6dc8ca58c0"}

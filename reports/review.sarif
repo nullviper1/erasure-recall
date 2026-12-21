@@ -1,0 +1,62 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "erasure-recall",
+          "rules": [
+            {
+              "id": "R1",
+              "shortDescription": {
+                "text": "Suppressed rows returned. Reconcile both stores."
+              }
+            },
+            {
+              "id": "R2",
+              "shortDescription": {
+                "text": "Preserve held invoices. Obtain an explicit release and resubmit."
+              }
+            },
+            {
+              "id": "R3",
+              "shortDescription": {
+                "text": "Incomplete or conflicting links. Re-export both projections."
+              }
+            },
+            {
+              "id": "R4",
+              "shortDescription": {
+                "text": "Stale authority or readback mismatch. Check the checkpoint and row fingerprints."
+              }
+            },
+            {
+              "id": "R5",
+              "shortDescription": {
+                "text": "Missing or invalid evidence. Supply a complete export and ledger."
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "R1",
+          "level": "error",
+          "message": {
+            "text": "Suppressed rows returned. Reconcile both stores."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "restore.json"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

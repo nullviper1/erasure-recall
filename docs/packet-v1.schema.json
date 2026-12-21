@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "Code": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$",
+      "type": "string"
+    },
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "row": {
+          "$ref": "#/$defs/Code"
+        },
+        "invoice": {
+          "$ref": "#/$defs/Code"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Code"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "row",
+        "invoice",
+        "owner",
+        "fingerprint"
+      ],
+      "title": "Entry",
+      "type": "object"
+    },
+    "Hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "Order": {
+      "additionalProperties": false,
+      "properties": {
+        "invoice": {
+          "$ref": "#/$defs/Code"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Code"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "invoice",
+        "owner",
+        "fingerprint"
+      ],
+      "title": "Order",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "revision": {
+          "maximum": 9007199254740991,
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "maxItems": 25000,
+          "minItems": 1,
+          "title": "Subjects",
+          "type": "array"
+        },
+        "holds": {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "maxItems": 25000,
+          "title": "Holds",
+          "type": "array"
+        },
+        "released": {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "maxItems": 25000,
+          "title": "Released",
+          "type": "array"
+        }
+      },
+      "required": [
+        "revision",
+        "subjects",
+        "holds",
+        "released"
+      ],
+      "title": "Policy",
+      "type": "object"
+    },
+    "Snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/Order"
+          },
+          "maxItems": 25000,
+          "title": "Orders",
+          "type": "array"
+        },
+        "search": {
+          "items": {
+            "$ref": "#/$defs/Entry"
+          },
+          "maxItems": 25000,
+          "title": "Search",
+          "type": "array"
+        }
+      },
+      "required": [
+        "orders",
+        "search"
+      ],
+      "title": "Snapshot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_id": {
+      "const": "erasure-recall/v1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "restore": {
+      "$ref": "#/$defs/Code"
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/Snapshot"
+    }
+  },
+  "required": [
+    "schema_id",
+    "restore",
+    "previous",
+    "complete",
+    "policy",
+    "snapshot"
+  ],
+  "title": "Packet",
+  "type": "object"
+}

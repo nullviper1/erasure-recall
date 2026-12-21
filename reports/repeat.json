@@ -1,0 +1,85 @@
+{
+  "batches": {
+    "after": 341168,
+    "before": 384639,
+    "direct": 21707,
+    "erased": 43471,
+    "held": 2883
+  },
+  "methods": {
+    "direct": {
+      "f1": 0.66608365,
+      "fn": 21764,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 0.49934439,
+      "tn": 341168,
+      "tp": 21707,
+      "unresolved": 192310
+    },
+    "parent": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 341168,
+      "tp": 43471,
+      "unresolved": 0
+    },
+    "reconciled": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tn": 341168,
+      "tp": 43471,
+      "unresolved": 0
+    }
+  },
+  "modeled_faults": {
+    "blocked_without_changes": 190,
+    "injected_batches": 190,
+    "naive_join_wrong_rows": 4238
+  },
+  "population": {
+    "cancel_lines": 9288,
+    "distinct_customers": 4372,
+    "held_target_children": 2883,
+    "invoices": 25900,
+    "labeled_children": 384639,
+    "masked_children": 192310,
+    "missing_source": 135080,
+    "modeled_subjects": 620,
+    "source_rows": 541909,
+    "unlabeled_children": 131370
+  },
+  "source_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "timing": {
+    "direct_count": {
+      "n": 190,
+      "p50_ms": 0.2742,
+      "p95_ms": 0.6858,
+      "p99_ms": 1.1311
+    },
+    "os": "Windows",
+    "parent_count": {
+      "n": 190,
+      "p50_ms": 0.2264,
+      "p95_ms": 0.709,
+      "p99_ms": 1.2439
+    },
+    "plan": {
+      "n": 190,
+      "p50_ms": 14.3698,
+      "p95_ms": 30.1759,
+      "p99_ms": 34.2945
+    },
+    "python": "3.12.16",
+    "total_s": 31.3
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "risk": 30,
+  "rules": [
+    "R1"
+  ],
+  "reasons": [
+    {
+      "id": "R1",
+      "weight": 30,
+      "action": "Suppressed rows returned. Reconcile both stores."
+    }
+  ],
+  "decision": "pending",
+  "counts": {
+    "conflicts": 0,
+    "orphans": 0,
+    "missing_owner": 0,
+    "missing_children": 0,
+    "duplicates": 0,
+    "held_orders": 0,
+    "held_entries": 0,
+    "erase_orders": 1,
+    "erase_entries": 2,
+    "inherited": 1
+  },
+  "before": "41f609405249a5b377c17c2b309dd7f4e6c00d1fc7de189dfbe68248841dfa3f",
+  "expected": "e3f176f4045fcd01b9fea52eac00cf459fe8f296394bcbbd74fc6f48cdd961a2",
+  "checkpoint": "a102c6b970ea2763783fdf4e7fe7ada5fde5e9e6815cd86cbdcfb91d0029c8f5",
+  "reference": "ac0f7cb8b64723dee0523a1ad063f3da047225c21c38852624ff41900a2d6886"
+}

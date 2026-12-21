@@ -1,0 +1,14 @@
+{
+  "schema_id": "erasure-recall/v1",
+  "restore": "drill-01",
+  "previous": null,
+  "complete": true,
+  "policy": {
+    "revision": 1,
+    "subjects": [
+      "p17"
+    ],
+    "holds": [],
+    "released": []
+  }
+}
